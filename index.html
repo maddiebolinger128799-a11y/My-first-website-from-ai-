@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The World of Chocolate | Varieties & Flavor Guide</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='52' rx='6' fill='%234e2718'/%3E%3Crect x='19' y='11' width='11' height='12' rx='2' fill='%237b3f28'/%3E%3Crect x='34' y='11' width='11' height='12' rx='2' fill='%237b3f28'/%3E%3Crect x='19' y='27' width='11' height='12' rx='2' fill='%237b3f28'/%3E%3Crect x='34' y='27' width='11' height='12' rx='2' fill='%237b3f28'/%3E%3Cpath d='M12 36h40v18a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V36z' fill='%23d9534f'/%3E%3Cpath d='M12 36h40v4H12z' fill='%23f5e6d3'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --text: #2c1a12;
+      --muted: #6b5348;
+      --card-bg: #ffffff;
+      --accent: #7b3f28;
+      --border: #eadfd7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2b140c 0%, #4e2718 100%);
+      color: #fff8f3;
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #e6d5ca;
+      font-size: 1.1rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 2rem 1rem 1rem;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(44, 26, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .swatch {
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .cacao-badge {
+      background: rgba(255, 255, 255, 0.9);
+      color: #2c1a12;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-body h2 {
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .tags {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      background: #f4ebe4;
+      color: #5c3a2b;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>The World of Chocolate</h1>
+    <p>Explore the distinct colors, textures, and tasting notes of the five signature chocolate varieties.</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All Varieties</button>
+    <button class="filter-btn" onclick="filterCards('intense', this)">Bold & Intense</button>
+    <button class="filter-btn" onclick="filterCards('creamy', this)">Sweet & Creamy</button>
+    <button class="filter-btn" onclick="filterCards('fruity', this)">Fruity & Unique</button>
+  </div>
+
+  <main id="chocolate-grid">
+    <!-- Dark Chocolate -->
+    <article class="card" data-category="intense">
+      <div class="swatch" style="background: linear-gradient(135deg, #241009, #3b1c11);">
+        <span class="cacao-badge">70% – 99% Cacao</span>
+      </div>
+      <div class="card-body">
+        <h2>Dark Chocolate</h2>
+        <div>
+          <span class="detail-label">What It Looks Like</span>
+          <p class="detail-text">Deep mahogany to nearly black with a glossy surface. High cocoa butter content gives it a firm, crisp snap when broken.</p>
+        </div>
+        <div>
+          <span class="detail-label">What It Tastes Like</span>
+          <p class="detail-text">Rich, bittersweet, and complex. Depending on bean origin, it carries earthy notes of roasted coffee, dark cherries, or toasted nuts.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Bittersweet</span>
+          <span class="tag">Roasted</span>
+          <span class="tag">Crisp Snap</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Milk Chocolate -->
+    <article class="card" data-category="creamy">
+      <div class="swatch" style="background: linear-gradient(135deg, #6d3b24, #8c4f32);">
+        <span class="cacao-badge">30% – 45% Cacao</span>
+      </div>
+      <div class="card-body">
+        <h2>Milk Chocolate</h2>
+        <div>
+          <span class="detail-label">What It Looks Like</span>
+          <p class="detail-text">Warm, medium-to-light brown with a smooth sheen and a softer, gentler break than dark chocolate.</p>
+        </div>
+        <div>
+          <span class="detail-label">What It Tastes Like</span>
+          <p class="detail-text">Sweet, velvety, and comforting. Mild cocoa flavor blends seamlessly with caramelized milk solids and warm vanilla.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Creamy</span>
+          <span class="tag">Caramel</span>
+          <span class="tag">Vanilla</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- White Chocolate -->
+    <article class="card" data-category="creamy">
+      <div class="swatch" style="background: linear-gradient(135deg, #f3e5c8, #fff7e6);">
+        <span class="cacao-badge">20%+ Cocoa Butter</span>
+      </div>
+      <div class="card-body">
+        <h2>White Chocolate</h2>
+        <div>
+          <span class="detail-label">What It Looks Like</span>
+          <p class="detail-text">Pale ivory to soft cream-yellow. Because it contains no cocoa solids, it lacks brown pigment and melts rapidly at body temperature.</p>
+        </div>
+        <div>
+          <span class="detail-label">What It Tastes Like</span>
+          <p class="detail-text">Rich, buttery, and distinctly sweet, dominated by notes of fresh cream, condensed milk, and pure vanilla bean.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Buttery</span>
+          <span class="tag">Sweet Cream</span>
+          <span class="tag">Melts Fast</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Ruby Chocolate -->
+    <article class="card" data-category="fruity">
+      <div class="swatch" style="background: linear-gradient(135deg, #c97b84, #dfa0a8);">
+        <span class="cacao-badge">47%+ Cacao</span>
+      </div>
+      <div class="card-body">
+        <h2>Ruby Chocolate</h2>
+        <div>
+          <span class="detail-label">What It Looks Like</span>
+          <p class="detail-text">Naturally muted dusty pink with a satin finish, derived from specially processed ruby cacao beans without artificial dyes.</p>
+        </div>
+        <div>
+          <span class="detail-label">What It Tastes Like</span>
+          <p class="detail-text">Bright, tangy, and refreshing. It offers a burst of tart red berries and citrus balanced by a smooth, creamy finish.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Tangy Berry</span>
+          <span class="tag">Fruity</span>
+          <span class="tag">Natural Pink</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Blonde Chocolate -->
+    <article class="card" data-category="fruity">
+      <div class="swatch" style="background: linear-gradient(135deg, #c68b59, #dda574);">
+        <span class="cacao-badge">Caramelized White</span>
+      </div>
+      <div class="card-body">
+        <h2>Blonde (Dulcey) Chocolate</h2>
+        <div>
+          <span class="detail-label">What It Looks Like</span>
+          <p class="detail-text">Warm golden-amber or toasted biscuit hue created by slowly roasting white chocolate until the milk sugars caramelize.</p>
+        </div>
+        <div>
+          <span class="detail-label">What It Tastes Like</span>
+          <p class="detail-text">Toasty, nutty, and slightly savory-sweet—reminiscent of browned butter, dulce de leche, and baked shortbread cookies.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Toasted</span>
+          <span class="tag">Shortbread</span>
+          <span class="tag">Brown Butter</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    The World of Chocolate • Tasting & Appearance Reference Guide
+  </footer>
+
+  <script>
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
